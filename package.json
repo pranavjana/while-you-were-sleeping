@@ -1,0 +1,27 @@
+{
+  "name": "tinyfish-parisian-love",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "preview": "remotion studio src/index.ts",
+    "build": "remotion render src/index.ts WhileYouWereSleeping out/while-you-were-sleeping.mp4",
+    "upgrade": "npx remotion upgrade"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@remotion/bundler": "^4.0.447",
+    "@remotion/cli": "^4.0.447",
+    "@remotion/transitions": "4.0.448",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "remotion": "^4.0.447"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "typescript": "^6.0.2"
+  }
+}
