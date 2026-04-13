@@ -26,8 +26,8 @@ export const FounderIntel: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const agentStart = fps * 1.5;
-  const tableStart = fps * 5.5;
+  const agentStart = fps * 0.8;
+  const tableStart = fps * 2.5;
 
   return (
     <TerminalLayout
@@ -75,7 +75,7 @@ export const FounderIntel: React.FC = () => {
       {/* Subagent list */}
       <div style={{ paddingLeft: 4, display: "flex", flexDirection: "column", gap: 0, marginBottom: 16 }}>
         {SUBAGENTS.map((a, i) => {
-          const d = agentStart + i * 16;
+          const d = agentStart + i * 6;
           const op = interpolate(frame, [d, d + 8], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -114,7 +114,7 @@ export const FounderIntel: React.FC = () => {
             </div>
           );
         })}
-        <FadeIn delay={agentStart + SUBAGENTS.length * 16 + 10}>
+        <FadeIn delay={agentStart + SUBAGENTS.length * 6 + 10}>
           <div style={{ paddingLeft: 28, color: T.dim, fontSize: 17 }}>
             ... +30 more agents completed
           </div>
@@ -148,7 +148,7 @@ export const FounderIntel: React.FC = () => {
               ))}
             </div>
             {FOUNDERS.map((f, i) => {
-              const rowDelay = tableStart + 8 + i * 10;
+              const rowDelay = tableStart + 4 + i * 4;
               const rowOpacity = interpolate(frame, [rowDelay, rowDelay + 8], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",

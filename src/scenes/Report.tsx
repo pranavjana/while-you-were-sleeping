@@ -42,10 +42,10 @@ export const Report: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // Scroll up slowly
+  // Scroll up
   const scrollY = interpolate(
     frame,
-    [fps * 1.5, fps * 10],
+    [fps * 0.8, fps * 5],
     [0, -450],
     {
       extrapolateLeft: "clamp",
@@ -58,7 +58,7 @@ export const Report: React.FC = () => {
     <TerminalLayout timestamp="6:40 AM" steps={getStorySteps(7)}>
       <div style={{ transform: `translateY(${scrollY}px)` }}>
         {REPORT_LINES.map((line, index) => {
-          const lineDelay = index * 3;
+          const lineDelay = index * 1.5;
           const lineOpacity = interpolate(
             frame,
             [lineDelay, lineDelay + 10],

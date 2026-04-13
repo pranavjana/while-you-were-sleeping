@@ -27,45 +27,28 @@ export const MarketScrape: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const batchSpacing = 18;
-  const fetchStart = 30;
+  const batchSpacing = 8;
+  const fetchStart = 15;
   const fetchEnd = fetchStart + FETCH_BATCHES.length * batchSpacing;
-  const summaryStart = fetchEnd + 15;
-  const agentReasonStart = summaryStart + fps * 1;
-  const agentStart = agentReasonStart + fps * 1;
-  const agentEnd = agentStart + fps * 2.5;
-  const jsonStart = agentEnd + 20;
-  const doneStart = jsonStart + JSON_ROWS.length * 10 + 20;
+  const summaryStart = fetchEnd + 8;
+  const agentReasonStart = summaryStart + fps * 0.4;
+  const agentStart = agentReasonStart + fps * 0.4;
+  const agentEnd = agentStart + fps * 1;
+  const jsonStart = agentEnd + 10;
+  const doneStart = jsonStart + JSON_ROWS.length * 5 + 10;
 
-  // Zoom into the JSON + done area (global frame 625 = local 265)
   const fetchDone = frame >= fetchEnd;
   const allDone = frame >= doneStart;
   const pageCount = Math.min(
-    Math.floor(interpolate(frame, [fps * 0.8, fetchEnd], [0, 200], {
+    Math.floor(interpolate(frame, [fps * 0.4, fetchEnd], [0, 200], {
       extrapolateLeft: "clamp", extrapolateRight: "clamp",
       easing: Easing.out(Easing.exp),
     })),
     200
   );
 
-  const zoomStart = 265;
-  const zoomEnd = zoomStart + fps * 1.2;
-  const scale = interpolate(frame, [zoomStart, zoomEnd], [1, 2], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.inOut(Easing.cubic),
-  });
-
   return (
     <AbsoluteFill>
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          transform: `scale(${scale})`,
-          transformOrigin: "55% 80%",
-        }}
-      >
     <TerminalLayout
       timestamp="3:52 AM"
       steps={getStorySteps(0)}
@@ -74,6 +57,16 @@ export const MarketScrape: React.FC = () => {
         ...(allDone ? [{ label: "Time elapsed", value: "47s", color: T.green }] : []),
       ]}
     >
+      {/* User prompt */}
+      <div style={{ display: "flex", alignItems: "flex-start", marginBottom: 20 }}>
+        <span style={{ color: T.dim, fontSize: 22, fontWeight: 700, marginRight: 14, lineHeight: 1.6, flexShrink: 0 }}>
+          {">"}
+        </span>
+        <span style={{ fontSize: 22, color: T.text, lineHeight: 1.6 }}>
+          prep for the launch tmr.
+        </span>
+      </div>
+
       {/* Thinking */}
       {frame < 20 && (
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
@@ -185,7 +178,7 @@ export const MarketScrape: React.FC = () => {
         <FadeIn delay={jsonStart}>
           <div style={{ marginBottom: 16 }}>
             {JSON_ROWS.map((row, i) => {
-              const rd = jsonStart + i * 10;
+              const rd = jsonStart + i * 5;
               const op = interpolate(frame, [rd, rd + 6], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
@@ -213,7 +206,6 @@ export const MarketScrape: React.FC = () => {
         </FadeIn>
       )}
     </TerminalLayout>
-      </div>
     </AbsoluteFill>
   );
 };

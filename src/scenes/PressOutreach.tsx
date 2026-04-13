@@ -20,11 +20,11 @@ export const PressOutreach: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const agentStart = fps * 1.2;
-  const pitchStart = fps * 5;
-  const counterStart = fps * 2;
+  const agentStart = fps * 0.5;
+  const pitchStart = fps * 2;
+  const counterStart = fps * 0.8;
   const formCount = Math.floor(
-    interpolate(frame, [counterStart, counterStart + fps * 5], [0, 30], {
+    interpolate(frame, [counterStart, counterStart + fps * 2.5], [0, 30], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: Easing.out(Easing.exp),
@@ -61,7 +61,7 @@ export const PressOutreach: React.FC = () => {
       {/* Subagent list */}
       <div style={{ paddingLeft: 4, display: "flex", flexDirection: "column", gap: 0, marginBottom: 12 }}>
         {SUBAGENTS.map((a, i) => {
-          const d = agentStart + i * 14;
+          const d = agentStart + i * 5;
           const op = interpolate(frame, [d, d + 8], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -100,7 +100,7 @@ export const PressOutreach: React.FC = () => {
             </div>
           );
         })}
-        <FadeIn delay={agentStart + SUBAGENTS.length * 14 + 10}>
+        <FadeIn delay={agentStart + SUBAGENTS.length * 5 + 5}>
           <div style={{ paddingLeft: 28, color: T.dim, fontSize: 17 }}>
             ... +23 more agents completed
           </div>
@@ -133,7 +133,7 @@ export const PressOutreach: React.FC = () => {
 
       {/* Summary */}
       {formCount >= 30 && (
-        <FadeIn delay={counterStart + fps * 5 + 10}>
+        <FadeIn delay={counterStart + fps * 2.5 + 5}>
           <div>
             <span style={{ fontSize: 19, color: T.text }}>
               30 tip forms submitted. 30 personalized pitches. 12 minutes total.

@@ -32,8 +32,8 @@ export const Monitoring: React.FC = () => {
       steps={getStorySteps(6)}
       stats={[
         { label: "Sources", value: "7" },
-        { label: "Mentions", value: frame >= fps * 6 ? "4" : frame >= fps * 5 ? "1" : "0" },
-        { label: "Sentiment", value: frame >= fps * 7 ? "3+ 1~" : "..." },
+        { label: "Mentions", value: frame >= fps * 2.5 ? "4" : frame >= fps * 2 ? "1" : "0" },
+        { label: "Sentiment", value: frame >= fps * 3 ? "3+ 1~" : "..." },
       ]}
     >
       {/* Thinking */}
@@ -79,7 +79,7 @@ export const Monitoring: React.FC = () => {
       {/* Time cycles */}
       <div style={{ paddingLeft: 0, display: "flex", flexDirection: "column", gap: 4, marginBottom: 20 }}>
         {CYCLES.map((c, i) => {
-          const d = fps * 2 + i * 20;
+          const d = fps * 0.8 + i * 8;
           const op = interpolate(frame, [d, d + 10], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -99,8 +99,8 @@ export const Monitoring: React.FC = () => {
       </div>
 
       {/* Mention feed */}
-      {frame >= fps * 5 && (
-        <FadeIn delay={fps * 5}>
+      {frame >= fps * 2 && (
+        <FadeIn delay={fps * 2}>
           <div
             style={{
               borderTop: `1px solid ${T.border}`,
@@ -111,7 +111,7 @@ export const Monitoring: React.FC = () => {
               Mention Feed
             </div>
             {MENTIONS.map((m, i) => {
-              const d = fps * 5.5 + i * 15;
+              const d = fps * 2.3 + i * 6;
               const op = interpolate(frame, [d, d + 10], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
@@ -131,8 +131,8 @@ export const Monitoring: React.FC = () => {
       )}
 
       {/* Summary */}
-      {frame >= fps * 8.5 && (
-        <FadeIn delay={fps * 8.5}>
+      {frame >= fps * 3.5 && (
+        <FadeIn delay={fps * 3.5}>
           <div style={{ marginTop: 16 }}>
             <span style={{ fontSize: 19, color: T.text }}>
               Monitoring active. 7 sources. 4 mentions found. Sentiment: 3 positive, 1 neutral.

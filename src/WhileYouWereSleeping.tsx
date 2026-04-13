@@ -3,7 +3,6 @@ import { AbsoluteFill } from "remotion";
 import { TransitionSeries, linearTiming } from "@remotion/transitions";
 import { slide } from "@remotion/transitions/slide";
 import { T } from "./shared/theme";
-import { DevPrompt } from "./scenes/DevPrompt";
 import { MarketScrape } from "./scenes/MarketScrape";
 import { FounderIntel } from "./scenes/FounderIntel";
 import { CompetitorPricing } from "./scenes/CompetitorPricing";
@@ -20,44 +19,35 @@ export const WhileYouWereSleeping: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: "#0a0a0a" }}>
       <TransitionSeries>
-        <TransitionSeries.Sequence durationInFrames={90}>
-          <DevPrompt />
-        </TransitionSeries.Sequence>
-
-        <TransitionSeries.Transition
-          presentation={slide({ direction: "from-bottom" })}
-          timing={linearTiming({ durationInFrames: 18 })}
-        />
-
-        <TransitionSeries.Sequence durationInFrames={390}>
+        <TransitionSeries.Sequence durationInFrames={210}>
           <MarketScrape />
         </TransitionSeries.Sequence>
 
-        <TransitionSeries.Sequence durationInFrames={300}>
+        <TransitionSeries.Sequence durationInFrames={120}>
           <FounderIntel />
         </TransitionSeries.Sequence>
 
-        <TransitionSeries.Sequence durationInFrames={300}>
+        <TransitionSeries.Sequence durationInFrames={120}>
           <CompetitorPricing />
         </TransitionSeries.Sequence>
 
-        <TransitionSeries.Sequence durationInFrames={300}>
+        <TransitionSeries.Sequence durationInFrames={150}>
           <ProductHunt />
         </TransitionSeries.Sequence>
 
-        <TransitionSeries.Sequence durationInFrames={300}>
+        <TransitionSeries.Sequence durationInFrames={120}>
           <JournalistDiscovery />
         </TransitionSeries.Sequence>
 
-        <TransitionSeries.Sequence durationInFrames={300}>
+        <TransitionSeries.Sequence durationInFrames={120}>
           <PressOutreach />
         </TransitionSeries.Sequence>
 
-        <TransitionSeries.Sequence durationInFrames={300}>
+        <TransitionSeries.Sequence durationInFrames={120}>
           <Monitoring />
         </TransitionSeries.Sequence>
 
-        <TransitionSeries.Sequence durationInFrames={360}>
+        <TransitionSeries.Sequence durationInFrames={180}>
           <Report />
         </TransitionSeries.Sequence>
 

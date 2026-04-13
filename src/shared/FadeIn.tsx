@@ -6,7 +6,7 @@ export const FadeIn: React.FC<{
   delay?: number;
   duration?: number;
   slideY?: number;
-}> = ({ children, delay = 0, duration = 12, slideY = 8 }) => {
+}> = ({ children, delay = 0, duration = 8, slideY = 4 }) => {
   const frame = useCurrentFrame();
   const opacity = interpolate(frame, [delay, delay + duration], [0, 1], {
     extrapolateLeft: "clamp",

@@ -18,19 +18,19 @@ export const JournalistDiscovery: React.FC = () => {
   const { fps } = useVideoConfig();
 
   // Search phase
-  const searchEnd = fps * 2;
+  const searchEnd = fps * 0.8;
 
   // Agent scrape phase
-  const agentStart = fps * 2.5;
+  const agentStart = fps * 1;
   const agentCount = Math.floor(
-    interpolate(frame, [agentStart, agentStart + fps * 3], [0, 84], {
+    interpolate(frame, [agentStart, agentStart + fps * 1.5], [0, 84], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: Easing.out(Easing.exp),
     })
   );
 
-  const tableStart = agentStart + fps * 4;
+  const tableStart = agentStart + fps * 2;
 
   return (
     <TerminalLayout
@@ -74,7 +74,7 @@ export const JournalistDiscovery: React.FC = () => {
               '"web automation reporter email contact"',
               '"AI infrastructure journalist TechCrunch Verge"',
             ].map((q, i) => {
-              const d = 25 + i * 12;
+              const d = 15 + i * 5;
               const op = interpolate(frame, [d, d + 8], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
@@ -136,7 +136,7 @@ export const JournalistDiscovery: React.FC = () => {
               ))}
             </div>
             {JOURNALISTS.map((j, i) => {
-              const rd = tableStart + 8 + i * 10;
+              const rd = tableStart + 4 + i * 4;
               const op = interpolate(frame, [rd, rd + 8], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
@@ -152,7 +152,7 @@ export const JournalistDiscovery: React.FC = () => {
               );
             })}
             {(() => {
-              const moreDelay = tableStart + 8 + JOURNALISTS.length * 10 + 10;
+              const moreDelay = tableStart + 4 + JOURNALISTS.length * 4 + 5;
               const moreOp = interpolate(frame, [moreDelay, moreDelay + 8], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
@@ -167,8 +167,8 @@ export const JournalistDiscovery: React.FC = () => {
       )}
 
       {/* Summary */}
-      {frame >= tableStart + fps * 2 && (
-        <FadeIn delay={tableStart + fps * 2}>
+      {frame >= tableStart + fps * 1 && (
+        <FadeIn delay={tableStart + fps * 1}>
           <div style={{ marginTop: 16 }}>
             <span style={{ fontSize: 19, color: T.text }}>
               Contacts found: 112. Publications covered: 34. Emails extracted: 89.

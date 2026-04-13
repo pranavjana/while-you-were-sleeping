@@ -23,9 +23,9 @@ export const TerminalLayout: React.FC<{
   const frame = useCurrentFrame();
   const colonVisible = Math.floor(frame / 20) % 2 === 0;
 
-  // Zoom into terminal at start, hold for 1s, then zoom out to reveal sidebar
-  const zoomOutStart = 75; // ~2.5 second hold
-  const zoomOutEnd = 95;   // fast ~0.7s transition
+  // Zoom into terminal at start, hold briefly, then zoom out to reveal sidebar
+  const zoomOutStart = 30; // ~1s hold
+  const zoomOutEnd = 45;   // fast ~0.5s transition
   const ease = Easing.out(Easing.cubic);
   const scale = interpolate(frame, [zoomOutStart, zoomOutEnd], [1.15, 1], {
     extrapolateLeft: "clamp",

@@ -52,8 +52,8 @@ export const ProductHunt: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const stepSpacing = 16;
-  const stepsStart = 25;
+  const stepSpacing = 8;
+  const stepsStart = 15;
 
   // Current step index
   const currentStep = Math.min(
