@@ -26,7 +26,7 @@ export const TerminalLayout: React.FC<{
   // Zoom into terminal at start, hold for 1s, then zoom out to reveal sidebar
   const zoomOutStart = 75; // ~2.5 second hold
   const zoomOutEnd = 95;   // fast ~0.7s transition
-  const ease = Easing.bezier(0.25, 0.1, 0.25, 1); // smooth cubic like ScreenStudio
+  const ease = Easing.out(Easing.cubic);
   const scale = interpolate(frame, [zoomOutStart, zoomOutEnd], [1.15, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -54,7 +54,7 @@ export const TerminalLayout: React.FC<{
           padding: "32px 40px",
           gap: 32,
           transform: `scale(${scale}) translate(${panX}%, ${panY}%)`,
-          transformOrigin: "120% 15%",
+          transformOrigin: "120% 85%",
         }}
       >
         {/* Left column — timestamp + step progress */}
@@ -232,7 +232,7 @@ export const TerminalLayout: React.FC<{
           </div>
 
           {/* Terminal body */}
-          <div style={{ flex: 1, padding: "28px 32px 0 32px", overflow: "hidden" }}>
+          <div style={{ flex: 1, padding: "28px 32px", overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
             {children}
           </div>
 

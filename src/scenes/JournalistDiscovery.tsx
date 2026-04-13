@@ -4,6 +4,7 @@ import { TerminalLayout } from "../shared/TerminalLayout";
 import { FadeIn } from "../shared/FadeIn";
 import { T } from "../shared/theme";
 import { getStorySteps } from "../shared/storySteps";
+import { ThinkingIcon } from "../shared/ThinkingIcon";
 
 const JOURNALISTS = [
   { name: "Sarah Perez", email: "s.perez@tc.com", pub: "TechCrunch", article: "The rise of autonomous web agents" },
@@ -25,7 +26,7 @@ export const JournalistDiscovery: React.FC = () => {
     interpolate(frame, [agentStart, agentStart + fps * 3], [0, 84], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
-      easing: Easing.out(Easing.quad),
+      easing: Easing.out(Easing.exp),
     })
   );
 
@@ -33,7 +34,7 @@ export const JournalistDiscovery: React.FC = () => {
 
   return (
     <TerminalLayout
-      timestamp="2:00 AM"
+      timestamp="5:20 AM"
       steps={getStorySteps(4)}
       stats={[
         { label: "Contacts found", value: frame >= tableStart ? "112" : `${agentCount}` },
@@ -41,10 +42,17 @@ export const JournalistDiscovery: React.FC = () => {
         { label: "Emails extracted", value: frame >= tableStart ? "89" : "..." },
       ]}
     >
+      {/* Thinking */}
+      {frame < 20 && (
+        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
+          <ThinkingIcon size={20} />
+          <span style={{ fontSize: 18, color: T.dim }}>Thinking...</span>
+        </div>
+      )}
+
       {/* Query */}
       <FadeIn delay={0}>
-        <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: 20 }}>
-          <span style={{ color: T.green, fontSize: 22 }}>{"●"}</span>
+        <div style={{ marginBottom: 20 }}>
           <span style={{ fontSize: 22, color: T.text, lineHeight: 1.6 }}>
             Now let me build a press list. I'll find every tech journalist who wrote about
             AI agents or web automation in the last 90 days — name, email, and publication.
@@ -56,6 +64,7 @@ export const JournalistDiscovery: React.FC = () => {
       <FadeIn delay={15}>
         <div style={{ marginBottom: 16 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
+            <span style={{ color: T.accent, fontSize: 19 }}>▶</span>
             <span style={{ color: T.accent, fontSize: 19, fontWeight: 600 }}>tinyfish.search</span>
             <span style={{ color: T.dim, fontSize: 19 }}>x3 queries</span>
           </div>
@@ -69,6 +78,7 @@ export const JournalistDiscovery: React.FC = () => {
               const op = interpolate(frame, [d, d + 8], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
+                easing: Easing.out(Easing.exp),
               });
               return (
                 <div key={i} style={{ opacity: op, fontSize: 17, color: T.subtle }}>
@@ -90,6 +100,7 @@ export const JournalistDiscovery: React.FC = () => {
         <FadeIn delay={agentStart}>
           <div style={{ marginBottom: 16 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
+              <span style={{ color: T.accent, fontSize: 19 }}>▶</span>
               <span style={{ color: T.accent, fontSize: 19, fontWeight: 600 }}>tinyfish.agent</span>
               <span style={{ color: T.dim, fontSize: 19 }}>x84 in parallel (stealth + US proxy)</span>
             </div>
@@ -129,6 +140,7 @@ export const JournalistDiscovery: React.FC = () => {
               const op = interpolate(frame, [rd, rd + 8], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
+                easing: Easing.out(Easing.exp),
               });
               return (
                 <div key={i} style={{ display: "flex", opacity: op, marginBottom: 6 }}>
@@ -144,6 +156,7 @@ export const JournalistDiscovery: React.FC = () => {
               const moreOp = interpolate(frame, [moreDelay, moreDelay + 8], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
+                easing: Easing.out(Easing.exp),
               });
               return (
                 <div style={{ color: T.dim, fontSize: 17, marginTop: 4, opacity: moreOp }}>... +108 more</div>
@@ -156,8 +169,7 @@ export const JournalistDiscovery: React.FC = () => {
       {/* Summary */}
       {frame >= tableStart + fps * 2 && (
         <FadeIn delay={tableStart + fps * 2}>
-          <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginTop: 16 }}>
-            <span style={{ color: T.green, fontSize: 22 }}>{"●"}</span>
+          <div style={{ marginTop: 16 }}>
             <span style={{ fontSize: 19, color: T.text }}>
               Contacts found: 112. Publications covered: 34. Emails extracted: 89.
             </span>

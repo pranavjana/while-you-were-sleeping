@@ -1,9 +1,10 @@
 import React from "react";
-import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { interpolate, useCurrentFrame, useVideoConfig, Easing } from "remotion";
 import { TerminalLayout } from "../shared/TerminalLayout";
 import { FadeIn } from "../shared/FadeIn";
 import { T } from "../shared/theme";
 import { getStorySteps } from "../shared/storySteps";
+import { ThinkingIcon } from "../shared/ThinkingIcon";
 
 const CYCLES = [
   { time: "5:00 AM", cycle: 2, mentions: 0 },
@@ -27,7 +28,7 @@ export const Monitoring: React.FC = () => {
 
   return (
     <TerminalLayout
-      timestamp="4:45 AM"
+      timestamp="6:10 AM"
       steps={getStorySteps(6)}
       stats={[
         { label: "Sources", value: "7" },
@@ -35,10 +36,17 @@ export const Monitoring: React.FC = () => {
         { label: "Sentiment", value: frame >= fps * 7 ? "3+ 1~" : "..." },
       ]}
     >
+      {/* Thinking */}
+      {frame < 20 && (
+        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
+          <ThinkingIcon size={20} />
+          <span style={{ fontSize: 18, color: T.dim }}>Thinking...</span>
+        </div>
+      )}
+
       {/* Query */}
       <FadeIn delay={0}>
-        <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: 20 }}>
-          <span style={{ color: T.green, fontSize: 22 }}>{"●"}</span>
+        <div style={{ marginBottom: 20 }}>
           <span style={{ fontSize: 22, color: T.text, lineHeight: 1.6 }}>
             Everything's submitted. I'll monitor HN, Reddit, Twitter, and Product Hunt
             every 15 minutes until morning. I'll flag any mentions of "Big Fish" or competitors.
@@ -50,6 +58,7 @@ export const Monitoring: React.FC = () => {
       <FadeIn delay={20}>
         <div style={{ marginBottom: 20 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
+            <span style={{ color: T.accent, fontSize: 19 }}>▶</span>
             <span style={{ color: T.accent, fontSize: 19, fontWeight: 600 }}>tinyfish.search</span>
             <span style={{ color: T.dim, fontSize: 19 }}>monitoring loop — cycle 1</span>
           </div>
@@ -74,6 +83,7 @@ export const Monitoring: React.FC = () => {
           const op = interpolate(frame, [d, d + 10], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
+            easing: Easing.out(Easing.exp),
           });
           return (
             <div key={i} style={{ opacity: op, display: "flex", gap: 12, fontSize: 17 }}>
@@ -105,6 +115,7 @@ export const Monitoring: React.FC = () => {
               const op = interpolate(frame, [d, d + 10], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
+                easing: Easing.out(Easing.exp),
               });
               return (
                 <div key={i} style={{ opacity: op, display: "flex", gap: 10, fontSize: 17, marginBottom: 8 }}>
@@ -122,8 +133,7 @@ export const Monitoring: React.FC = () => {
       {/* Summary */}
       {frame >= fps * 8.5 && (
         <FadeIn delay={fps * 8.5}>
-          <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginTop: 16 }}>
-            <span style={{ color: T.green, fontSize: 22 }}>{"●"}</span>
+          <div style={{ marginTop: 16 }}>
             <span style={{ fontSize: 19, color: T.text }}>
               Monitoring active. 7 sources. 4 mentions found. Sentiment: 3 positive, 1 neutral.
             </span>

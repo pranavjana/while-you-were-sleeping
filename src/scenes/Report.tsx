@@ -50,12 +50,12 @@ export const Report: React.FC = () => {
     {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
-      easing: Easing.inOut(Easing.quad),
+      easing: Easing.inOut(Easing.cubic),
     }
   );
 
   return (
-    <TerminalLayout timestamp="6:30 AM" steps={getStorySteps(7)}>
+    <TerminalLayout timestamp="6:40 AM" steps={getStorySteps(7)}>
       <div style={{ transform: `translateY(${scrollY}px)` }}>
         {REPORT_LINES.map((line, index) => {
           const lineDelay = index * 3;
@@ -63,7 +63,7 @@ export const Report: React.FC = () => {
             frame,
             [lineDelay, lineDelay + 10],
             [0, 1],
-            { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
+            { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.exp) }
           );
 
           if (line.text === "") {

@@ -4,6 +4,7 @@ import { TerminalLayout } from "../shared/TerminalLayout";
 import { FadeIn } from "../shared/FadeIn";
 import { T } from "../shared/theme";
 import { getStorySteps } from "../shared/storySteps";
+import { ThinkingIcon } from "../shared/ThinkingIcon";
 
 const FOUNDERS = [
   { company: "Browserbase", founder: "Paul Klein", prev: "Vercel", followers: "4,200" },
@@ -30,17 +31,24 @@ export const FounderIntel: React.FC = () => {
 
   return (
     <TerminalLayout
-      timestamp="11:52 PM"
+      timestamp="4:10 AM"
       steps={getStorySteps(1)}
       stats={[
         { label: "Founders profiled", value: frame >= tableStart ? "35" : "..." },
         { label: "Stealth blocks", value: "0", color: T.green },
       ]}
     >
+      {/* Thinking */}
+      {frame < 20 && (
+        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
+          <ThinkingIcon size={20} />
+          <span style={{ fontSize: 18, color: T.dim }}>Thinking...</span>
+        </div>
+      )}
+
       {/* Query */}
       <FadeIn delay={0}>
-        <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: 20 }}>
-          <span style={{ color: T.green, fontSize: 22 }}>{"●"}</span>
+        <div style={{ marginBottom: 20 }}>
           <span style={{ fontSize: 22, color: T.text, lineHeight: 1.6 }}>
             Let me filter to AI infra companies and find each founder on LinkedIn.
             I'll grab their name, role, previous company, and followers. Using stealth mode.
@@ -58,7 +66,7 @@ export const FounderIntel: React.FC = () => {
       {/* Agent header */}
       <FadeIn delay={35}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
-          <span style={{ color: T.green, fontSize: 19 }}>{"●"}</span>
+          <span style={{ color: T.accent, fontSize: 19 }}>▶</span>
           <span style={{ color: T.accent, fontSize: 19, fontWeight: 600 }}>tinyfish.agent</span>
           <span style={{ color: T.dim, fontSize: 18 }}>x35 in parallel (stealth + US proxy)</span>
         </div>
@@ -71,6 +79,7 @@ export const FounderIntel: React.FC = () => {
           const op = interpolate(frame, [d, d + 8], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
+            easing: Easing.out(Easing.exp),
           });
 
           const completeFrame = d + 12 + a.steps * 2;
@@ -82,8 +91,8 @@ export const FounderIntel: React.FC = () => {
           return (
             <div key={i} style={{ opacity: op, marginBottom: 8 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <span style={{ color: isComplete ? T.green : T.accent, fontSize: 18 }}>
-                  {isComplete ? "●" : isRunning ? spin : "●"}
+                <span style={{ color: isComplete ? T.green : T.accent, fontSize: 18, display: "inline-flex", alignItems: "center", justifyContent: "center", width: 18, height: 18 }}>
+                  {isComplete ? "✓" : isRunning ? spin : "·"}
                 </span>
                 <span style={{ color: T.text, fontSize: 17, fontWeight: 600 }}>
                   Agent({a.label})
@@ -143,6 +152,7 @@ export const FounderIntel: React.FC = () => {
               const rowOpacity = interpolate(frame, [rowDelay, rowDelay + 8], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
+                easing: Easing.out(Easing.exp),
               });
               return (
                 <div key={i} style={{ display: "flex", opacity: rowOpacity, marginBottom: 6 }}>
@@ -161,8 +171,7 @@ export const FounderIntel: React.FC = () => {
       {/* Summary */}
       {frame >= tableStart + fps * 2.5 && (
         <FadeIn delay={tableStart + fps * 2.5}>
-          <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginTop: 16 }}>
-            <span style={{ color: T.green, fontSize: 22 }}>{"●"}</span>
+          <div style={{ marginTop: 16 }}>
             <span style={{ fontSize: 19, color: T.text }}>
               35 AI infra founders profiled. Stealth mode, zero blocks.
             </span>

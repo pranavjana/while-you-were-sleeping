@@ -4,6 +4,7 @@ import { TerminalLayout } from "../shared/TerminalLayout";
 import { FadeIn } from "../shared/FadeIn";
 import { T } from "../shared/theme";
 import { getStorySteps } from "../shared/storySteps";
+import { ThinkingIcon } from "../shared/ThinkingIcon";
 
 const SUBAGENTS = [
   { label: "press-1 — techcrunch.com/tips", steps: 12, note: "" },
@@ -26,23 +27,30 @@ export const PressOutreach: React.FC = () => {
     interpolate(frame, [counterStart, counterStart + fps * 5], [0, 30], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
-      easing: Easing.out(Easing.quad),
+      easing: Easing.out(Easing.exp),
     })
   );
 
   return (
     <TerminalLayout
-      timestamp="3:20 AM"
+      timestamp="5:45 AM"
       steps={getStorySteps(5)}
       stats={[
         { label: "Forms submitted", value: `${formCount}/30`, color: formCount >= 30 ? T.green : undefined },
         { label: "Personalized", value: `${formCount}/30` },
       ]}
     >
+      {/* Thinking */}
+      {frame < 20 && (
+        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
+          <ThinkingIcon size={20} />
+          <span style={{ fontSize: 18, color: T.dim }}>Thinking...</span>
+        </div>
+      )}
+
       {/* Query */}
       <FadeIn delay={0}>
-        <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: 20 }}>
-          <span style={{ color: T.green, fontSize: 22 }}>{"●"}</span>
+        <div style={{ marginBottom: 20 }}>
           <span style={{ fontSize: 22, color: T.text, lineHeight: 1.6 }}>
             Let me reach out to the top 30 journalists. I'll find each publication's tip
             form and fill it with a personalized pitch referencing their latest article.
@@ -57,6 +65,7 @@ export const PressOutreach: React.FC = () => {
           const op = interpolate(frame, [d, d + 8], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
+            easing: Easing.out(Easing.exp),
           });
 
           const completeFrame = d + 12 + a.steps * 2;
@@ -68,8 +77,8 @@ export const PressOutreach: React.FC = () => {
           return (
             <div key={i} style={{ opacity: op, marginBottom: 8 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <span style={{ color: isComplete ? T.green : T.accent, fontSize: 18 }}>
-                  {isComplete ? "●" : isRunning ? spin : "●"}
+                <span style={{ color: isComplete ? T.green : T.accent, fontSize: 18, display: "inline-flex", alignItems: "center", justifyContent: "center", width: 18, height: 18 }}>
+                  {isComplete ? "✓" : isRunning ? spin : "·"}
                 </span>
                 <span style={{ color: T.text, fontSize: 17, fontWeight: 600 }}>
                   Agent({a.label})
@@ -125,8 +134,7 @@ export const PressOutreach: React.FC = () => {
       {/* Summary */}
       {formCount >= 30 && (
         <FadeIn delay={counterStart + fps * 5 + 10}>
-          <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
-            <span style={{ color: T.green, fontSize: 22 }}>{"●"}</span>
+          <div>
             <span style={{ fontSize: 19, color: T.text }}>
               30 tip forms submitted. 30 personalized pitches. 12 minutes total.
             </span>

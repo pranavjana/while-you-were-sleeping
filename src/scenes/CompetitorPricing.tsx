@@ -4,6 +4,7 @@ import { TerminalLayout } from "../shared/TerminalLayout";
 import { FadeIn } from "../shared/FadeIn";
 import { T } from "../shared/theme";
 import { getStorySteps } from "../shared/storySteps";
+import { ThinkingIcon } from "../shared/ThinkingIcon";
 
 const AGENTS = [
   { name: "tavily.com/pricing", steps: 14, note: "toggled annual/monthly" },
@@ -32,7 +33,7 @@ export const CompetitorPricing: React.FC = () => {
 
   return (
     <TerminalLayout
-      timestamp="12:30 AM"
+      timestamp="4:30 AM"
       steps={getStorySteps(2)}
       stats={[
         { label: "Competitors", value: frame >= tableStart ? "15" : "..." },
@@ -40,10 +41,17 @@ export const CompetitorPricing: React.FC = () => {
         { label: "Undercut alerts", value: frame >= tableStart + fps * 2 ? "3" : "—", color: frame >= tableStart + fps * 2 ? T.red : undefined },
       ]}
     >
+      {/* Thinking */}
+      {frame < 20 && (
+        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
+          <ThinkingIcon size={20} />
+          <span style={{ fontSize: 18, color: T.dim }}>Thinking...</span>
+        </div>
+      )}
+
       {/* Query */}
       <FadeIn delay={0}>
-        <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: 20 }}>
-          <span style={{ color: T.green, fontSize: 22 }}>{"●"}</span>
+        <div style={{ marginBottom: 20 }}>
           <span style={{ fontSize: 22, color: T.text, lineHeight: 1.6 }}>
             Now let me pull the pricing pages from our 15 closest competitors. I'll extract
             every tier and price, and flag anything that undercuts us by more than 20%.
@@ -58,6 +66,7 @@ export const CompetitorPricing: React.FC = () => {
           const op = interpolate(frame, [d, d + 8], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
+            easing: Easing.out(Easing.exp),
           });
 
           // Each agent "completes" after appearing + its step count
@@ -73,8 +82,8 @@ export const CompetitorPricing: React.FC = () => {
             <div key={i} style={{ opacity: op, marginBottom: 8 }}>
               {/* Agent header line */}
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <span style={{ color: isComplete ? T.green : T.accent, fontSize: 19 }}>
-                  {isComplete ? "●" : isRunning ? spinChar : "●"}
+                <span style={{ color: isComplete ? T.green : T.accent, fontSize: 19, display: "inline-flex", alignItems: "center", justifyContent: "center", width: 19, height: 19 }}>
+                  {isComplete ? "✓" : isRunning ? spinChar : "·"}
                 </span>
                 <span style={{ color: T.text, fontSize: 18, fontWeight: 600 }}>
                   Agent(competitor-{i + 1} — {a.name})
@@ -138,6 +147,7 @@ export const CompetitorPricing: React.FC = () => {
               const op = interpolate(frame, [rd, rd + 8], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
+                easing: Easing.out(Easing.exp),
               });
               return (
                 <div
@@ -168,8 +178,7 @@ export const CompetitorPricing: React.FC = () => {
       {/* Summary */}
       {frame >= tableStart + fps * 2.5 && (
         <FadeIn delay={tableStart + fps * 2.5}>
-          <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginTop: 16 }}>
-            <span style={{ color: T.green, fontSize: 22 }}>{"●"}</span>
+          <div style={{ marginTop: 16 }}>
             <span style={{ fontSize: 19, color: T.text }}>
               15 competitors analyzed. 47 pricing tiers extracted. 3 undercut alerts flagged.
             </span>

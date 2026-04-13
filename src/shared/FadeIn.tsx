@@ -11,11 +11,12 @@ export const FadeIn: React.FC<{
   const opacity = interpolate(frame, [delay, delay + duration], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
+    easing: Easing.out(Easing.exp),
   });
   const y = interpolate(frame, [delay, delay + duration], [slideY, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: Easing.out(Easing.quad),
+    easing: Easing.out(Easing.exp),
   });
   return (
     <div style={{ opacity, transform: `translateY(${y}px)` }}>{children}</div>

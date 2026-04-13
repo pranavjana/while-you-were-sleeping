@@ -4,6 +4,7 @@ import { TerminalLayout } from "../shared/TerminalLayout";
 import { FadeIn } from "../shared/FadeIn";
 import { T } from "../shared/theme";
 import { getStorySteps } from "../shared/storySteps";
+import { ThinkingIcon } from "../shared/ThinkingIcon";
 
 const FETCH_BATCHES = [
   { label: "Batch 1", count: "10/200", note: "" },
@@ -42,6 +43,7 @@ export const MarketScrape: React.FC = () => {
   const pageCount = Math.min(
     Math.floor(interpolate(frame, [fps * 0.8, fetchEnd], [0, 200], {
       extrapolateLeft: "clamp", extrapolateRight: "clamp",
+      easing: Easing.out(Easing.exp),
     })),
     200
   );
@@ -51,7 +53,7 @@ export const MarketScrape: React.FC = () => {
   const scale = interpolate(frame, [zoomStart, zoomEnd], [1, 2], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: Easing.inOut(Easing.quad),
+    easing: Easing.inOut(Easing.cubic),
   });
 
   return (
@@ -61,21 +63,28 @@ export const MarketScrape: React.FC = () => {
           width: "100%",
           height: "100%",
           transform: `scale(${scale})`,
-          transformOrigin: "25% 85%",
+          transformOrigin: "55% 80%",
         }}
       >
     <TerminalLayout
-      timestamp="11:47 PM"
+      timestamp="3:52 AM"
       steps={getStorySteps(0)}
       stats={[
         { label: "Pages scraped", value: pageCount },
         ...(allDone ? [{ label: "Time elapsed", value: "47s", color: T.green }] : []),
       ]}
     >
-      {/* Agent thinking */}
+      {/* Thinking */}
+      {frame < 20 && (
+        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
+          <ThinkingIcon size={20} />
+          <span style={{ fontSize: 18, color: T.dim }}>Thinking...</span>
+        </div>
+      )}
+
+      {/* Agent output */}
       <FadeIn delay={0}>
-        <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: 20 }}>
-          <span style={{ color: T.green, fontSize: 22 }}>{"●"}</span>
+        <div style={{ marginBottom: 20 }}>
           <span style={{ fontSize: 22, color: T.text, lineHeight: 1.6 }}>
             Let me find companies in the AI web agent field. I'll extract company name,
             description, pricing model, and public API status.
@@ -86,7 +95,7 @@ export const MarketScrape: React.FC = () => {
       {/* Fetch tool call header */}
       <FadeIn delay={20}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
-          <span style={{ color: T.green, fontSize: 19 }}>{"●"}</span>
+          <span style={{ color: T.accent, fontSize: 19 }}>▶</span>
           <span style={{ color: T.accent, fontSize: 19, fontWeight: 600 }}>tinyfish.fetch</span>
           <span style={{ color: T.dim, fontSize: 18 }}>x20 batches (10 URLs per batch)</span>
         </div>
@@ -99,6 +108,7 @@ export const MarketScrape: React.FC = () => {
           const op = interpolate(frame, [d, d + 8], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
+            easing: Easing.out(Easing.exp),
           });
 
           if (b.label === "...") {
@@ -139,8 +149,7 @@ export const MarketScrape: React.FC = () => {
       {/* Agent reasoning */}
       {frame >= agentReasonStart && (
         <FadeIn delay={agentReasonStart}>
-          <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: 16 }}>
-            <span style={{ color: T.green, fontSize: 22 }}>{"●"}</span>
+          <div style={{ marginBottom: 16 }}>
             <span style={{ fontSize: 19, color: T.text, lineHeight: 1.6 }}>
               38 pages have heavy JS rendering. Let me spin up TinyFish agents to handle those.
             </span>
@@ -153,7 +162,7 @@ export const MarketScrape: React.FC = () => {
         <FadeIn delay={agentStart}>
           <div style={{ marginBottom: 16 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
-              <span style={{ color: T.green, fontSize: 19 }}>{"●"}</span>
+              <span style={{ color: T.accent, fontSize: 19 }}>▶</span>
               <span style={{ color: T.accent, fontSize: 19, fontWeight: 600 }}>tinyfish.agent</span>
               <span style={{ color: T.dim, fontSize: 18 }}>x38 in parallel</span>
             </div>
@@ -180,6 +189,7 @@ export const MarketScrape: React.FC = () => {
               const op = interpolate(frame, [rd, rd + 6], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
+                easing: Easing.out(Easing.exp),
               });
               return (
                 <div key={i} style={{ opacity: op, fontSize: 17, color: T.subtle, lineHeight: 1.8 }}>
@@ -195,8 +205,7 @@ export const MarketScrape: React.FC = () => {
       {/* Done */}
       {frame >= doneStart && (
         <FadeIn delay={doneStart}>
-          <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
-            <span style={{ color: T.green, fontSize: 22 }}>{"●"}</span>
+          <div>
             <span style={{ fontSize: 19, color: T.text, lineHeight: 1.6 }}>
               Done. 200 companies mapped in 47 seconds. Moving on to founder research.
             </span>

@@ -12,6 +12,7 @@ import { BottomBar } from "../shared/BottomBar";
 import { FadeIn } from "../shared/FadeIn";
 import { T } from "../shared/theme";
 import { getStorySteps } from "../shared/storySteps";
+import { ThinkingIcon } from "../shared/ThinkingIcon";
 
 const STEPS = [
   { text: "Navigate to product submission page", target: "nav" },
@@ -73,12 +74,12 @@ export const ProductHunt: React.FC = () => {
   const fishX = interpolate(frame % (stepSpacing * 2), [0, stepSpacing], [fishPos.x - 2, fishPos.x], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: Easing.out(Easing.quad),
+    easing: Easing.out(Easing.exp),
   });
   const fishY = interpolate(frame % (stepSpacing * 2), [0, stepSpacing], [fishPos.y - 3, fishPos.y], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: Easing.out(Easing.quad),
+    easing: Easing.out(Easing.exp),
   });
 
   // Fish bob animation
@@ -94,7 +95,7 @@ export const ProductHunt: React.FC = () => {
     frame,
     [phPanelStart, phPanelEnd],
     [100, 40],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.quad) }
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) }
   );
 
   // PH panel slides from right
@@ -102,7 +103,7 @@ export const ProductHunt: React.FC = () => {
     frame,
     [phPanelStart, phPanelEnd],
     [100, 0],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.quad) }
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.exp) }
   );
   const phOpacity = interpolate(
     frame,
@@ -128,7 +129,7 @@ export const ProductHunt: React.FC = () => {
           }}
         >
           <span style={{ fontSize: 42, fontWeight: 700, color: T.sidebarText, letterSpacing: -1, whiteSpace: "nowrap" }}>
-            1{Math.floor(frame / 20) % 2 === 0 ? ":" : "\u00A0"}15{"\u00A0"}AM
+            4{Math.floor(frame / 20) % 2 === 0 ? ":" : "\u00A0"}55{"\u00A0"}AM
           </span>
 
           {/* Step progress */}
@@ -206,9 +207,15 @@ export const ProductHunt: React.FC = () => {
 
           {/* Steps */}
           <div style={{ flex: 1, padding: "20px 20px 0 20px", overflow: "hidden" }}>
+            {frame < 20 && (
+              <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
+                <ThinkingIcon size={16} />
+                <span style={{ fontSize: 15, color: T.dim }}>Thinking...</span>
+              </div>
+            )}
+
             <FadeIn delay={0}>
-              <div style={{ display: "flex", alignItems: "flex-start", gap: 10, marginBottom: 14 }}>
-                <span style={{ color: T.green, fontSize: 18 }}>{"●"}</span>
+              <div style={{ marginBottom: 14 }}>
                 <span style={{ fontSize: 17, color: T.text, lineHeight: 1.5 }}>
                   Time to get the Product Hunt submission ready.
                 </span>
@@ -217,6 +224,7 @@ export const ProductHunt: React.FC = () => {
 
             <FadeIn delay={15}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
+                <span style={{ color: T.accent, fontSize: 16 }}>▶</span>
                 <span style={{ color: T.accent, fontSize: 16, fontWeight: 600 }}>tinyfish.agent</span>
                 <span style={{ color: T.dim, fontSize: 16 }}>producthunt.com (stealth)</span>
               </div>
@@ -228,6 +236,7 @@ export const ProductHunt: React.FC = () => {
                 const op = interpolate(frame, [d, d + 8], [0, 1], {
                   extrapolateLeft: "clamp",
                   extrapolateRight: "clamp",
+                  easing: Easing.out(Easing.exp),
                 });
 
                 const isComplete = frame >= d + stepSpacing;
@@ -246,8 +255,8 @@ export const ProductHunt: React.FC = () => {
 
                 return (
                   <div key={i} style={{ opacity: op, display: "flex", gap: 8, fontSize: 16, lineHeight: 1.8 }}>
-                    <span style={{ color: isComplete ? T.green : T.accent, width: 18, textAlign: "center", flexShrink: 0 }}>
-                      {isComplete ? "●" : isRunning ? spin : "●"}
+                    <span style={{ color: isComplete ? T.green : T.accent, width: 18, textAlign: "center", flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+                      {isComplete ? "✓" : isRunning ? spin : "·"}
                     </span>
                     <span style={{ color: isComplete ? T.dim : T.text }}>
                       Step {i < 10 ? i + 1 : i} — {step.text}
