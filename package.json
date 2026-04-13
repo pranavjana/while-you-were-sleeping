@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "preview": "remotion studio src/index.ts",
-    "build": "remotion render src/index.ts WhileYouWereSleeping out/while-you-were-sleeping.mp4",
+    "build": "remotion render src/index.ts WhileYouWereSleeping out/while-you-were-sleeping-4k.mp4 --scale=2 --crf=18",
+    "build:1080": "remotion render src/index.ts WhileYouWereSleeping out/while-you-were-sleeping.mp4 --crf=18",
     "upgrade": "npx remotion upgrade"
   },
   "keywords": [],

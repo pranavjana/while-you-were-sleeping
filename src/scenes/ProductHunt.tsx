@@ -20,7 +20,6 @@ const STEPS = [
   { text: 'Input tagline: "Ship faster than your competitors can copy you"', target: "tagline" },
   { text: "Paste description from landing page", target: "desc" },
   { text: "Select topics: Developer Tools, AI, Productivity", target: "tags" },
-  { text: "Upload logo image", target: "nav" },
   { text: "Set launch date — open date picker", target: "nav" },
   { text: "Select April 15", target: "nav" },
   { text: "Set time to 12:01 AM PST", target: "nav" },

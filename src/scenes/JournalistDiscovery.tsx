@@ -139,7 +139,16 @@ export const JournalistDiscovery: React.FC = () => {
                 </div>
               );
             })}
-            <div style={{ color: T.dim, fontSize: 17, marginTop: 4 }}>... +108 more</div>
+            {(() => {
+              const moreDelay = tableStart + 8 + JOURNALISTS.length * 10 + 10;
+              const moreOp = interpolate(frame, [moreDelay, moreDelay + 8], [0, 1], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              });
+              return (
+                <div style={{ color: T.dim, fontSize: 17, marginTop: 4, opacity: moreOp }}>... +108 more</div>
+              );
+            })()}
           </div>
         </FadeIn>
       )}
